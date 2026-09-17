@@ -140,11 +140,11 @@ export const processWorksheets = async ({
               rowEnd: newCell.row + height - 1
             })
           }
+          if ('$isTable' in cell.newValue && cell.newValue[i] === undefined) continue
           extendedCells.push(newCell)
         }
       }
     }
-
     const newCells = extendedCells.map((cell: Cell) => {
       if (isElement(cell.newValue)) {
         const sharedValue = sharedStrings.get(cell.newValue)

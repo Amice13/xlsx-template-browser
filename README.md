@@ -200,6 +200,10 @@ const downloadReport = async () => {
 
 ## Changelog History
 
+### Version 0.3.5
+
+* Proper handling of undefined values for arrays
+
 ### Version 0.3.4
 
 * Fixes in the headers of Named Tables

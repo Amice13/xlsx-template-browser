@@ -205,7 +205,7 @@ var parseCellRef = (ref) => {
 };
 var parseCellRange = (ref) => {
   const parts = ref.split(":");
-  if (parts.length === 0 || parts.length > 2) {
+  if (parts.length === 0 || parts.length > 6) {
     throw new Error(`Invalid cell range: ${ref}`);
   }
   if (parts.length === 1) parts.push(parts[0]);
@@ -708,6 +708,7 @@ var processWorksheets = async ({
               rowEnd: newCell.row + height - 1
             });
           }
+          if ("$isTable" in cell.newValue && cell.newValue[i] === void 0) continue;
           extendedCells.push(newCell);
         }
       }

@@ -61,7 +61,7 @@ export const parseCellRef = (ref: string): CellRef => {
 
 export const parseCellRange = (ref: string): RangeRef => {
   const parts = ref.split(':')
-  if (parts.length === 0 || parts.length > 2) {
+  if (parts.length === 0 || parts.length > 6) {
     throw new Error(`Invalid cell range: ${ref}`)
   }
   if (parts.length === 1) parts.push(parts[0])
