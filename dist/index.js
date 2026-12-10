@@ -544,7 +544,7 @@ var getReplacements = (oldValues, dataStore) => {
       const isTable = typeof match.groups.table === "string";
       const value = dataStore.get(match.groups.accessor);
       if (typeof value !== "object") {
-        replacements.set(String(index), "");
+        replacements.set(String(index), value);
         continue;
       }
       const cloned = structuredClone(value);
@@ -683,7 +683,7 @@ var processWorksheets = async ({
         return cell;
       }
       if (cell.type !== "string") {
-        if (cell.type === "formula") cell.value = null;
+        if (cell.type === "formula" || cell.formula !== void 0) cell.value = null;
         return cell;
       }
       const newValue = cell.newValue === void 0 ? cell.value : cell.newValue;

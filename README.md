@@ -200,6 +200,10 @@ const downloadReport = async () => {
 
 ## Changelog History
 
+### Version 0.3.6
+
+* Fix of the single value insertions
+
 ### Version 0.3.5
 
 * Proper handling of undefined values for arrays

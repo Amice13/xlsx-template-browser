@@ -29,7 +29,6 @@ export const processWorksheets = async ({
 
   const oldValues = sharedStrings.oldValues
   const replacements = getReplacements(oldValues, dataStore)
-
   for (const worksheet of workbook.sheets) {
     const {
       name,
@@ -152,7 +151,7 @@ export const processWorksheets = async ({
         return cell
       }
       if (cell.type !== 'string') {
-        if (cell.type === 'formula') cell.value = null
+        if (cell.type === 'formula' || cell.formula !== undefined) cell.value = null
         return cell
       }
       const newValue = cell.newValue === undefined ? cell.value : cell.newValue

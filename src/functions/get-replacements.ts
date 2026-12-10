@@ -35,7 +35,7 @@ export const getReplacements = (oldValues: Element[], dataStore: DataStore): Map
       const isTable = typeof match.groups.table === 'string'
       const value = dataStore.get(match.groups.accessor)
       if (typeof value !== 'object') {
-        replacements.set(String(index), '')
+        replacements.set(String(index), value)
         continue
       }
       const cloned = structuredClone(value)
