@@ -946,9 +946,14 @@ var getSharedStrings = async (xlsx, target) => {
   };
   const save = () => {
     if (!isDirty) return;
-    sst?.replaceChildren(...list);
+    const fragment = xml.createDocumentFragment();
+    for (const el of list) {
+      fragment.appendChild(el);
+    }
+    sst.replaceChildren(fragment);
     const text = serializeXml(xml);
     xlsx.file(filename, text);
+    isDirty = false;
   };
   return {
     oldValues,

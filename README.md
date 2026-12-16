@@ -200,6 +200,10 @@ const downloadReport = async () => {
 
 ## Changelog History
 
+### Version 0.3.7
+
+* Fix of Maximum call stack size exceeded error for big files
+
 ### Version 0.3.6
 
 * Fix of the single value insertions
